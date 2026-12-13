@@ -104,6 +104,9 @@ const server = http.createServer((req,res) => {
     await page.locator('footer').getByRole('link',{name:'Support',exact:true}).click();
     await page.getByRole('link',{name:'Delete your account',exact:true}).click();
     assert.ok(await page.getByRole('link',{name:'Request account deletion',exact:true}).getAttribute('href').then(h=>h.startsWith('mailto:')));
+    assert.match(await page.locator('body').innerText(), /Email us from any address/);
+    assert.match(await page.locator('body').innerText(), /call the number on file/);
+    assert.match(await page.locator('body').innerText(), /Never share a password or one-time sign-in code/);
     for(const route of ['privacy.html','terms.html','delete-account.html','support.html']){
       await page.goto(url+route);
       assert.ok(await page.locator('h1').textContent());
