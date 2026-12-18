@@ -108,7 +108,7 @@ export default function App() {
         <div className="hero-visual">
           <div className="food-image"><img src={media('food.webp')} alt="An Indian meal with roti, rice, curry, and fresh vegetables" width="1024" height="1024" fetchPriority="high"/><span className="image-label">FAMILIAR FOOD.<br/>ONE LESS DAILY DECISION.</span></div>
           <figure className="hero-phone"><img src={media('planner.webp')} alt="AajKya weekly meal planner showing breakfast, lunch, and dinner" width="1350" height="2274"/><figcaption>Your week, sorted.</figcaption></figure>
-          <div className="small-note"><Icon name="check" size={20}/><span>One plan.<br/><strong>Everyone’s portions.</strong></span></div>
+          <div className="small-note mascot-note"><img src={media('mascot-wave.webp')} alt="" width="120" height="123"/><span>One plan.<br/><strong>Everyone’s portions.</strong></span></div>
         </div>
       </section>
       <div className="benefits-bar container">

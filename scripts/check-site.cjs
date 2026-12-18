@@ -40,6 +40,12 @@ const server = http.createServer((req,res) => {
       await image.evaluate(i=>i.decode());
     }
     await page.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0));
+    assert.equal(await page.locator('header .brand img').evaluate(i=>i.naturalWidth),96);
+    assert.equal(await page.locator('footer .brand img').evaluate(i=>i.naturalWidth),96);
+    assert.equal(await page.locator('.mascot-note img').evaluate(i=>i.naturalWidth),120);
+    const favicon = await page.locator('link[rel=icon]').getAttribute('href');
+    assert.ok((await page.request.get(new URL(favicon,url).href)).ok(),'Mascot favicon missing');
+
     await page.evaluate(()=>scrollTo(0,0));
     fs.mkdirSync(path.resolve(__dirname,'../test-results'),{recursive:true});
     await page.screenshot({path:path.resolve(__dirname,'../test-results/desktop.png'),fullPage:true});
@@ -66,6 +72,10 @@ const server = http.createServer((req,res) => {
       await page.evaluate(()=>scrollTo(0,0));
       const visual = await page.locator('.hero-visual').boundingBox();
       const actions = await page.locator('.hero-actions').boundingBox();
+      const mascot = await page.locator('.mascot-note').boundingBox();
+      const phone = await page.locator('.hero-phone').boundingBox();
+      assert.ok(mascot && mascot.x + mascot.width <= phone.x, `Mascot overlaps the planner at ${width}px`);
+
       assert.ok(visual.y + visual.height < 600, `Food preview below first screen at ${width}px`);
       assert.ok(actions.y + actions.height < 680, `Actions below first screen at ${width}px`);
     }

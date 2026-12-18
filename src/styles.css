@@ -53,3 +53,12 @@
  .download-section{padding:24px;margin-bottom:24px}.download-section .eyebrow,.download-section p:not(.eyebrow){display:none}.download-section h2{font-size:1.9rem}.download-section .store-button{margin-top:18px;padding:10px 16px;min-height:48px}.download-section .store-button>span{font-size:1rem}
  .footer{padding-block:24px;gap:16px}.footer p{display:none}.footer .copyright{padding-top:16px}
 }
+
+/* A still welcome preserves the demo as the only moving hero content. */
+.mascot-note { padding: 8px 17px 8px 10px; }
+.mascot-note img { width: 48px; height: auto; flex: none; }
+@media (max-width: 760px) {
+ .mascot-note { display: flex; justify-content: center; left: 11px; top: 11px; width: 44px; height: 44px; padding: 3px; border-radius: 12px; transform: none; }
+ .mascot-note img { width: 35px; }
+ .mascot-note span { display: none; }
+}
